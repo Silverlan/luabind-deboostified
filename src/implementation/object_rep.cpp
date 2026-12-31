@@ -257,6 +257,7 @@ namespace luabind {
 		LUABIND_API object_rep* push_new_instance(lua_State* L, class_rep* cls)
 		{
 			void* storage = lua_newuserdata(L, sizeof(object_rep));
+			static_assert(alignof(object_rep) <= 8, "lua_newuserdata only guarantees 8-byte alignment");
 			object_rep* result = new (storage) object_rep(0, cls);
 			cls->get_table(L);
 			lua_setuservalue(L, -2);

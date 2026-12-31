@@ -80,7 +80,7 @@ export namespace luabind {
 			using value_type = typename std::remove_reference<P>::type;
 			using holder_type = pointer_holder<value_type>;
 
-			void* storage = instance->allocate(sizeof(holder_type));
+			void* storage = instance->allocate(sizeof(holder_type), alignof(holder_type));
 
 			try
 			{
@@ -115,7 +115,7 @@ export namespace luabind {
 				using value_type = typename std::remove_reference<ValueType>::type;
 				using holder_type = pointer_like_holder<value_type>;
 
-				void* storage = instance->allocate(sizeof(holder_type));
+				void* storage = instance->allocate(sizeof(holder_type), alignof(holder_type));
 
 				try {
 					new (storage) holder_type(L, std::forward<ValueType>(val), dynamic.first, dynamic.second);
@@ -147,7 +147,7 @@ export namespace luabind {
 			using value_type = typename std::remove_reference<ValueType>::type;
 			using holder_type = value_holder<value_type>;
 
-			void* storage = instance->allocate(sizeof(holder_type));
+			void* storage = instance->allocate(sizeof(holder_type), alignof(holder_type));
 
 			try {
 				new (storage) holder_type(L, std::forward<ValueType>(val));

@@ -44,7 +44,7 @@ export namespace luabind {
 				void* naked_ptr = instance.get();
 				Pointer ptr(instance.release());
 
-				void* storage = self->allocate(sizeof(holder_type));
+				void* storage = self->allocate(sizeof(holder_type), alignof(holder_type));
 
 				self->set_instance(new (storage) holder_type(std::move(ptr), registered_class<T>::id, naked_ptr));
 			}

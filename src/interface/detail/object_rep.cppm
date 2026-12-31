@@ -80,6 +80,13 @@ export namespace luabind {
 
 			}
 
+			void* allocate(std::size_t size, std::size_t align)
+			{
+				if(size <= sizeof(m_instance_buffer) && align <= alignof(void*))
+					return &m_instance_buffer;
+				return std::malloc(size);
+			}
+
 			void deallocate(void* storage)
 			{
 				if(storage == &m_instance_buffer) {
@@ -95,7 +102,7 @@ export namespace luabind {
 			void operator=(object_rep const&) = delete;
 
 			instance_holder* m_instance;
-			std::aligned_storage<32>::type m_instance_buffer;
+			alignas(void*) unsigned char m_instance_buffer[32];
 			class_rep* m_classrep; // the class information about this object's type
 			detail::lua_reference m_dependency_ref; // reference to lua table holding dependency references
 		};
